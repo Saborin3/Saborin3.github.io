@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>saborin のつくったもの</title>
-<meta name="description" content="saborin が制作したゲーム・システムの紹介ページ。アイクエ、そらブラなど。">
+<meta name="description" content="saborin が制作したゲーム・システムの紹介ページ。アイクエ、そらブラ、ダレダロウなど。">
 <meta property="og:title" content="saborin のつくったもの">
 <meta property="og:description" content="saborin が制作したゲーム・システムの紹介ページ">
 <meta property="og:type" content="website">
@@ -165,7 +165,9 @@
     <ul class="grid" id="list"></ul>
     <noscript><p>作品一覧の表示にはJavaScriptが必要です。直接リンク:
       <a href="https://saborin3.github.io/aiquest/">アイクエ</a> /
-      <a href="https://saborin3.github.io/sorabura/">そらブラ</a></p></noscript>
+      <a href="https://saborin3.github.io/sorabura/">そらブラ</a> /
+      <a href="https://saborin3.github.io/daredaro/">ダレダロウ(3D版)</a> /
+      <a href="https://saborin3.github.io/daredaro/puzzle.html">ダレダロウ(パズル版)</a></p></noscript>
   </main>
 
   <footer>
@@ -176,6 +178,7 @@
 <script>
 // ===== 作品を増やすときはここに1つ追加するだけ =====
 // play: 遊べるURL / repo: GitHubリポジトリ(なければ省略可)
+// 遊べる版が2つ以上あるときは、play のかわりに plays: [{ label: "ボタンの文字", url: "URL" }, ...]
 const WORKS = [
   {
     emoji: "💼",
@@ -195,6 +198,18 @@ const WORKS = [
     play: "https://saborin3.github.io/sorabura/",
     repo: "https://github.com/Saborin3/sorabura"
   },
+  {
+    emoji: "🕵️",
+    name: "ダレダロウ",
+    sub: "情報漏えいを防ぐゲーム",
+    desc: "会社の情報が漏れるのを防ぎながら、セキュリティの知識が身につくゲーム。3D版は、オフィスを歩いて時間内に攻撃を止めます。攻撃側と防御側に分かれる通信対戦もあります。パズル版は時間制限なしで、攻撃に合う対策を重ねて消します。はじめての人はパズル版がおすすめです。",
+    tags: ["ブラウザ", "スマホ/PC", "セキュリティ", "通信対戦"],
+    plays: [
+      { label: "3D版で遊ぶ", url: "https://saborin3.github.io/daredaro/" },
+      { label: "パズル版で遊ぶ", url: "https://saborin3.github.io/daredaro/puzzle.html" }
+    ],
+    repo: "https://github.com/Saborin3/daredaro"
+  },
 ];
 // ==================================================
 
@@ -209,7 +224,7 @@ list.innerHTML = WORKS.map(w => `
     <p class="desc">${esc(w.desc)}</p>
     ${w.tags && w.tags.length ? `<ul class="tags" aria-label="特徴">${w.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
     <div class="actions">
-      ${w.play ? `<a class="btn primary" href="${esc(w.play)}">${esc(w.name)}で遊ぶ</a>` : ""}
+      ${(w.plays || (w.play ? [{ label: "で遊ぶ", url: w.play }] : [])).map(p => `<a class="btn primary" href="${esc(p.url)}">${esc(w.name)}${w.plays ? " " : ""}${esc(p.label)}</a>`).join("")}
       ${w.repo ? `<a class="btn ghost" href="${esc(w.repo)}">${esc(w.name)}のソース</a>` : ""}
     </div>
   </li>`).join("") + `
